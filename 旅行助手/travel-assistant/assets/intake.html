@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>旅行助手 · 旅行设置登记</title>
+<style>
+:root{--ink:#163d37;--muted:#607772;--accent:#126e60;--line:#d5e4df;--paper:#f2f6f3;--soft:#eef6f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:960px;margin:32px auto;padding:0 24px}
+h1{font-size:32px;margin:8px 0}
+h2{font-size:23px;margin:0 0 8px}
+p{margin:8px 0}
+.muted{color:var(--muted)}
+.eyebrow{font-size:12px;letter-spacing:2px;font-weight:700;color:var(--accent)}
+.lead{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.step-count{white-space:nowrap;background:#dcece4;border-radius:99px;padding:10px 20px;font-weight:700}
+.edit-tip{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:#e6f3ec;border:1px solid #b9dacb;color:var(--ink);font-size:14px}
+.steps{display:flex;gap:8px;padding:0;list-style:none;margin:22px 0}
+.steps li{flex:1;border-bottom:3px solid var(--line);padding:8px 0;color:var(--muted);font-size:14px}
+.steps li.active{border-color:var(--accent);color:var(--accent);font-weight:700}
+.panel{padding:28px;background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 32px #153e3206}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.field{display:block}
+.field span,.field-label{display:block;font-weight:650;margin-bottom:7px}
+.field small,.field-label small{font-weight:400;color:var(--muted)}
+input,select,textarea{display:block;width:100%;padding:11px 12px;border:1px solid #b9cec6;border-radius:10px;font:inherit;color:var(--ink);background:white;min-width:0}
+input:disabled{background:#f0f4f2;color:#8aa09a;cursor:not-allowed}
+textarea{min-height:82px;resize:vertical}
+.wide{grid-column:1/-1}
+.budget-tiers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tier-chip{padding:9px 6px;font-size:14px;font-weight:650;border:1px solid #b9cec6;border-radius:10px;background:#f7f9f6;color:var(--ink);text-align:center;transition:background .15s,border-color .15s,color .15s}
+.tier-chip.active,.tier-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 3px 10px #126e6024}
+.member{display:grid;grid-template-columns:1.1fr 1fr .7fr .85fr auto;gap:10px;align-items:end;padding:15px;background:#f7f9f6;border-radius:12px;margin:12px 0}
+.member label{font-size:13px}
+.member input,.member select{padding:9px}
+.member button{padding:9px}
+.hint{background:#eff6f0;border-left:3px solid var(--accent);padding:12px 16px;border-radius:0 8px 8px 0;font-size:14px;margin:18px 0}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0}
+button{border:1px solid var(--line);border-radius:10px;background:white;padding:11px 20px;color:var(--ink);font:inherit;cursor:pointer}
+button.primary{color:white;background:var(--accent);border-color:var(--accent);font-weight:650}
+button:hover{filter:brightness(.96)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d3a23a;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+.confirm-card{margin:16px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.hard-constraints{padding:16px 18px;background:var(--soft);border-bottom:1px solid var(--line)}
+.hard-title{font-size:13px;font-weight:700;letter-spacing:.8px;color:var(--accent);margin-bottom:8px}
+.hard-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:14.5px}
+.hard-item b{color:var(--ink)}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 18px}
+.sum-block h3{font-size:14px;margin:0 0 6px;color:var(--accent)}
+.sum-block ul{margin:0;padding-left:18px;font-size:14px;line-height:1.7}
+.sum-block p{margin:4px 0;font-size:14px;line-height:1.65}
+.raw-details{margin:12px 0;font-size:13.5px;color:var(--muted)}
+.raw-details summary{cursor:pointer;padding:6px 0}
+.summary{min-height:240px;font-size:13px;line-height:1.7;background:#fafbf8;margin-top:8px}
+.review-note{font-size:14.5px;color:var(--muted)}
+.save-banner{margin-top:14px;padding:14px 16px;border-radius:12px;border:1px solid #9fd0ba;border-left:5px solid var(--accent);background:#ebf7f1;color:var(--ink);font-size:14.5px;line-height:1.65}
+.save-banner.warn{border-color:#e2c38f;border-left-color:#b46918;background:#fff8eb}
+footer{font-size:13px;color:var(--muted);padding:0 0 24px}
+@media(max-width:720px){.budget-tiers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){main{margin:18px auto;padding:0 14px}h1{font-size:26px}.lead{align-items:flex-start;gap:10px}.step-count{padding:6px 10px;font-size:13px}.panel{padding:20px}.fields,.hard-list,.summary-grid{grid-template-columns:1fr}.member{grid-template-columns:1fr 1fr}.steps li{font-size:12px}.wide{grid-column:auto}.actions button{padding:10px 14px}}
+@media(max-width:440px){.budget-tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body><main>
+<header class="lead"><div><div class="eyebrow">TRAVEL ASSISTANT</div><h1>先认识你，再安排旅途</h1><p class="muted">录一次长期习惯，以后每次出行自动复用。</p></div><div class="step-count" id="count">01 / 05</div></header>
+<div class="edit-tip" id="edit-tip" hidden>已加载你已保存的旅行设置；改完后点到最后一步点击「提交保存设置」即可直接更新。</div>
+<ol class="steps" aria-label="登记进度"><li class="active" aria-current="step">家庭成员</li><li>住宿位置</li><li>节奏饮食</li><li>交通偏好</li><li>保存设置</li></ol>
+<form id="intake" autocomplete="off">
+<section class="panel" data-step><h2 tabindex="-1">谁会一起去旅行？</h2><p class="muted">填写平常同行的家庭成员。本次具体谁去，保存后再说即可。</p><div class="fields"><label class="field"><span>常用出发地</span><input name="origin" placeholder="城市即可，不需要家庭住址"></label></div><div id="members"></div><button type="button" id="add">＋ 添加一位成员</button><div class="hint">用称呼即可。只有「儿童」才需要填身高，成人与老人自动免填；不需要姓名、证件或联系方式。</div></section>
+<section class="panel" data-step hidden><h2 tabindex="-1">住宿位置与房型预算</h2><p class="muted">先点选每房每晚预算区间，再写清住哪片区域方便和床宽要求。</p><div class="fields"><div class="field wide"><span class="field-label">每房每晚预算 <small>（元/晚 · 区间选择优先，再次点击已选档位可取消）</small></span><div class="budget-tiers" role="group" aria-label="每房每晚预算区间"><button type="button" class="tier-chip" data-budget-tier="0~100 元/晚" aria-pressed="false">0~100</button><button type="button" class="tier-chip" data-budget-tier="100~200 元/晚" aria-pressed="false">100~200</button><button type="button" class="tier-chip" data-budget-tier="200~300 元/晚" aria-pressed="false">200~300</button><button type="button" class="tier-chip" data-budget-tier="300~600 元/晚" aria-pressed="false">300~600</button><button type="button" class="tier-chip" data-budget-tier="600~1000 元/晚" aria-pressed="false">600~1000</button><button type="button" class="tier-chip" data-budget-tier="1000以上 元/晚" aria-pressed="false">1000以上</button></div><input name="budget" placeholder="手动补充（可选）：精确金额、外币币种或预算硬上限，如硬上限 650 元含双早"></div><label class="field wide"><span>住宿位置与设施要求</span><textarea name="facilities" placeholder="安静 / 步行几分钟吃饭方便 / 近地铁或景点 / 早餐 / 电梯 / 停车 / 洗衣"></textarea></label><label class="field"><span>酒店档次或偏好品牌</span><input name="hotel" placeholder="如舒适型、有洗衣房；也可暂不填"></label><label class="field"><span>每张床的最低宽度</span><select name="bed"><option value="">暂不确定</option><option>双床每张至少 1.35 米</option><option>双床每张至少 1.5 米</option><option>大床至少 1.8 米</option><option>其他，填写在补充要求</option></select><small>不要仅凭“双床房”名称判断能否带孩子住。</small></label><label class="field wide"><span>一般怎么分房、同床？</span><textarea name="rooms" placeholder="哪些成员一间房？有没有大人和孩子同床？能否接受加床或套房？"></textarea></label></div></section>
+<section class="panel" data-step hidden><h2 tabindex="-1">按自己的节奏玩</h2><p class="muted">每天玩得开心，也给吃饭和休息留出空间。</p><div class="fields"><label class="field"><span>更喜欢哪种节奏？</span><select name="pace"><option value="">暂不确定</option><option>休闲，少赶路、多休息</option><option>均衡，重点景点与休息兼顾</option><option>紧凑，愿意早起多打卡</option></select></label><label class="field"><span>最想获得的体验</span><input name="interests" placeholder="美食 / 自然 / 人文 / 亲子 / 购物，可多选口述"></label><label class="field"><span>步行、午休和坐车要求</span><textarea name="energy" placeholder="能连续走多久？谁需要午休？能否爬楼梯？"></textarea></label><label class="field"><span>饮食与排队偏好</span><textarea name="food" placeholder="口味、忌口、过敏、可接受排队时长；不确定可留空"></textarea></label></div></section>
+<section class="panel" data-step hidden><h2 tabindex="-1">平时怎么出发？</h2><p class="muted">这里只记录常用偏好，每次旅行仍可调整。</p><div class="fields"><label class="field"><span>城际出行</span><select name="intercity"><option value="">看情况再定</option><option>飞机优先</option><option>动车 / 高铁优先</option><option>自驾优先</option></select></label><label class="field"><span>到当地以后</span><select name="local"><option value="">看情况再定</option><option>打车为主</option><option>租车为主</option><option>公共交通为主</option><option>混合安排</option></select></label><label class="field wide"><span>行李、驾驶与其他补充</span><textarea name="transportNotes" placeholder="如推车、大件行李、是否愿意开车、儿童座椅等"></textarea></label></div><div class="hint">下一步检查核心硬约束后，直接点击「提交保存设置」即可落盘生效。</div></section>
+<section class="panel" data-step hidden><h2 tabindex="-1">核对并保存旅行设置</h2><p class="review-note" id="mode-note">确认下方偏好无误后，直接点击「提交保存设置」保存到本机档案，以后每次出行自动复用，无需复制粘贴。</p><div class="confirm-card" id="visual-summary"></div><details class="raw-details"><summary>查看将写入本机档案的完整文本</summary><textarea id="summary" class="summary" readonly aria-label="待写入的旅行档案完整文本"></textarea></details><div class="actions"><button type="button" id="save-btn" class="primary">提交保存设置</button><button type="button" id="clear-form">清空本页输入</button></div><div class="save-banner" id="save-banner" role="status" hidden></div></section>
+<div class="actions"><button type="button" id="back" disabled>上一步</button><button type="button" id="next" class="primary">下一步</button></div>
+</form><footer>资料仅在本机保存，不上传外部服务器；修改本人档案时会自动备份旧版本。</footer>
+</main>
+<template id="member-template"><div class="member"><label>称呼<input data-member="name" placeholder="如爸爸、爷爷、女儿"></label><label>成员类型<select data-member="role"><option value="">请选择</option><option>成人</option><option>儿童</option><option>老人</option></select></label><label>年龄<input data-member="age" placeholder="岁 / 年龄段"></label><label>儿童身高<input data-member="height" placeholder="厘米，可留空"></label><button type="button" class="remove" aria-label="移除此成员">移除</button></div></template>
+<script>
+(() => {
+  const form=document.getElementById('intake'), panels=[...document.querySelectorAll('[data-step]')], steps=[...document.querySelectorAll('.steps li')];
+  const members=document.getElementById('members'), back=document.getElementById('back'), next=document.getElementById('next');
+  const saveBtn=document.getElementById('save-btn'), saveBanner=document.getElementById('save-banner'), modeNote=document.getElementById('mode-note');
+  const tierButtons=[...document.querySelectorAll('.tier-chip')];
+  const params=new URLSearchParams(location.search), token=params.get('token')||'';
+  let current=0, selectedTier='', connected=false;
+
+  form.addEventListener('submit',e=>e.preventDefault());
+  function syncTiers(){tierButtons.forEach(btn=>{const active=btn.dataset.budgetTier===selectedTier;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',active?'true':'false');});}
+  tierButtons.forEach(btn=>btn.addEventListener('click',()=>{selectedTier=selectedTier===btn.dataset.budgetTier?'':btn.dataset.budgetTier;syncTiers();resetSaveState();}));
+
+  function syncRoleHeight(row){
+    const role=row.querySelector('[data-member="role"]').value;
+    const h=row.querySelector('[data-member="height"]');
+    if(role==='成人'||role==='老人'){h.disabled=true;h.value='';h.placeholder='成人/老人免填';}
+    else{h.disabled=false;h.placeholder='厘米，可留空';}
+  }
+
+  function add(prefill){
+    const frag=document.getElementById('member-template').content.cloneNode(true);
+    const row=frag.querySelector('.member');
+    row.querySelector('.remove').addEventListener('click',()=>{row.remove();resetSaveState();});
+    row.querySelector('[data-member="role"]').addEventListener('change',()=>{syncRoleHeight(row);resetSaveState();});
+    if(prefill){
+      row.querySelector('[data-member="name"]').value=prefill.name||'';
+      row.querySelector('[data-member="role"]').value=prefill.role||'';
+      row.querySelector('[data-member="age"]').value=prefill.age||'';
+      row.querySelector('[data-member="height"]').value=prefill.height||'';
+    }
+    syncRoleHeight(row);
+    members.append(row);
+  }
+
+  function resetSaveState(){
+    saveBtn.disabled=false;
+    saveBtn.textContent=connected?'提交保存设置':'提交保存设置（复制文本）';
+    saveBanner.hidden=true;
+  }
+
+  form.addEventListener('input',resetSaveState);
+  form.addEventListener('change',resetSaveState);
+
+  const val=name=>form.elements.namedItem(name).value.trim()||'未提供';
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function budgetText(){const manual=form.elements.namedItem('budget').value.trim();if(selectedTier&&manual)return `${selectedTier}（补充：${manual}）`;if(selectedTier)return selectedTier;if(manual)return manual;return '未提供';}
+
+  function readMembers(){
+    return [...members.querySelectorAll('.member')].map(row=>{
+      const read=k=>row.querySelector(`[data-member="${k}"]`).value.trim();
+      return {name:read('name'),role:read('role'),age:read('age'),height:read('height')};
+    }).filter(r=>Object.values(r).some(Boolean));
+  }
+
+  function childSummary(rows){
+    const kids=rows.filter(r=>r.role==='儿童'||r.height);
+    if(!kids.length) return '无儿童或未提供';
+    return kids.map(r=>`${r.name||'儿童'} ${r.height?r.height+' cm':'身高未提供'}`).join('、');
+  }
+
+  function buildProfileMarkdown(){
+    const today=new Date().toISOString().slice(0,10);
+    const rows=readMembers();
+    const budget=budgetText();
+    const kidsText=childSummary(rows);
+    const cleanCell=s=>String(s||'未提供').replace(/\|/g,'/').replace(/\n/g,' ');
+    const tableRows=rows.length?rows.map(r=>{
+      const hCell=(r.role==='成人'||r.role==='老人')?'不适用':(r.height?`${r.height} cm`:'未提供');
+      return `| ${cleanCell(r.name)} | ${cleanCell(r.role)} | ${cleanCell(r.age)} | ${hCell} | ${today} | 未提供 |`;
+    }).join('\n'):'| 未提供 | 未提供 | 未提供 | 不适用或未提供 | 未提供 | 未提供 |';
+    const hardParts=[];
+    if(val('origin')!=='未提供') hardParts.push(`出发地 ${val('origin')}`);
+    if(kidsText!=='无儿童或未提供') hardParts.push(`儿童身高 ${kidsText}`);
+    if(val('bed')!=='未提供') hardParts.push(`每张床 ${val('bed')}`);
+    if(val('rooms')!=='未提供') hardParts.push(`分房 ${val('rooms')}`);
+    if(budget!=='未提供') hardParts.push(`预算 ${budget}`);
+
+    return `# 我的旅行档案\n\n档案版本：1\n首次确认日期：${today}\n最近更新日期：${today}\n资料来源：用户网页设置确认\n说明：未提供的字段不代表没有需求；本档案保存在本机，后续出行自动复用。\n\n## 成员与常用组合\n\n| 成员称呼 | 成人/儿童/老人 | 年龄或年龄段 | 儿童身高 cm | 记录日期 | 与旅行相关的需求 |\n| --- | --- | --- | --- | --- | --- |\n${tableRows}\n\n常用同行组合：${rows.length?rows.map(r=>r.name||r.role||'成员').join('、'):'未提供'}\n常用出发城市/机场/车站：${val('origin')}\n\n## 住宿位置与预算\n\n位置：安静要求、吃饭/商圈便利度、可接受步行距离：${val('facilities')}\n预算（6 档区间优先、手动补充及硬上限）：${budget}\n档次/品牌参照：${val('hotel')}\n常用分房/同床关系：${val('rooms')}\n每张床最低宽度及适用同住组合：${val('bed')}\n能否接受加床/家庭房/套房/增加房间：未提供\n必需设施：未提供\n偏好设施：未提供\n\n## 节奏、兴趣与饮食\n\n节奏与起床/午休习惯：${val('pace')}\n可接受连续步行、楼梯/爬坡、连续乘车时间：${val('energy')}\n换酒店与分组活动接受度：未提供\n兴趣优先级：${val('interests')}\n饮食偏好、忌口/过敏与每餐预算：${val('food')}\n排队接受度：未提供\n\n## 交通与预算取舍\n\n城际交通偏好：${val('intercity')}\n早晚班/中转接受度：未提供\n当地交通偏好：${val('local')}\n驾驶意愿、行李/推车、座椅需求：${val('transportNotes')}\n更愿意投入预算的方面：未提供\n\n## 约束摘要\n\n硬要求：${hardParts.length?hardParts.join('；'):'未提供'}\n可协商偏好：未提供\n待确认事项：未提供\n不写入本档案的单次条件：本次目的地、出行日期、临时同行人、单次预算和预订状态。\n`;
+  }
+
+  function renderVisualSummary(){
+    const rows=readMembers(), budget=budgetText(), kidsText=childSummary(rows);
+    const memberHtml=rows.length?rows.map(r=>{
+      const parts=[r.role||'成员', r.age||''].filter(Boolean);
+      if(r.role==='儿童') parts.push(r.height?`身高 ${r.height} cm`:'身高未填');
+      return `<li><b>${esc(r.name||'未命名')}</b>（${esc(parts.join('，'))}）</li>`;
+    }).join(''):'<li>尚未填写成员</li>';
+    document.getElementById('visual-summary').innerHTML=`
+      <div class="hard-constraints">
+        <div class="hard-title">核心硬约束（保存后自动生效）</div>
+        <div class="hard-list">
+          <div class="hard-item"><b>常用出发地：</b>${esc(val('origin'))}</div>
+          <div class="hard-item"><b>儿童身高：</b>${esc(kidsText)}</div>
+          <div class="hard-item"><b>每张床最低宽度：</b>${esc(val('bed'))}</div>
+          <div class="hard-item"><b>分房与同床：</b>${esc(val('rooms'))}</div>
+          <div class="hard-item"><b>每房每晚预算：</b>${esc(budget)}</div>
+        </div>
+      </div>
+      <div class="summary-grid">
+        <div class="sum-block"><h3>家庭成员</h3><ul>${memberHtml}</ul></div>
+        <div class="sum-block"><h3>住宿位置与档次</h3><p><b>位置与设施：</b>${esc(val('facilities'))}</p><p><b>档次/品牌：</b>${esc(val('hotel'))}</p></div>
+        <div class="sum-block"><h3>节奏与饮食</h3><p><b>旅行节奏：</b>${esc(val('pace'))}｜<b>兴趣：</b>${esc(val('interests'))}</p><p><b>体力/饮食：</b>${esc(val('energy'))}；${esc(val('food'))}</p></div>
+        <div class="sum-block"><h3>交通偏好</h3><p><b>城际：</b>${esc(val('intercity'))}｜<b>当地：</b>${esc(val('local'))}</p><p><b>补充：</b>${esc(val('transportNotes'))}</p></div>
+      </div>`;
+    document.getElementById('summary').value=buildProfileMarkdown();
+  }
+
+  function applyExisting(d){
+    if(!d)return;
+    form.elements.namedItem('origin').value=d.origin||'';
+    form.elements.namedItem('facilities').value=d.facilities||'';
+    form.elements.namedItem('hotel').value=d.hotel||'';
+    form.elements.namedItem('rooms').value=d.rooms||'';
+    form.elements.namedItem('bed').value=d.bed||'';
+    form.elements.namedItem('budget').value=d.budget||'';
+    selectedTier=d.budgetTier||'';
+    syncTiers();
+    form.elements.namedItem('pace').value=d.pace||'';
+    form.elements.namedItem('interests').value=d.interests||'';
+    form.elements.namedItem('energy').value=d.energy||'';
+    form.elements.namedItem('food').value=d.food||'';
+    form.elements.namedItem('intercity').value=d.intercity||'';
+    form.elements.namedItem('local').value=d.local||'';
+    form.elements.namedItem('transportNotes').value=d.transportNotes||'';
+    members.replaceChildren();
+    if(Array.isArray(d.members)&&d.members.length){d.members.forEach(m=>add(m));}else{add();}
+    document.getElementById('edit-tip').hidden=false;
+  }
+
+  function show(index){
+    current=index;
+    panels.forEach((p,i)=>p.hidden=i!==index);
+    steps.forEach((s,i)=>{s.classList.toggle('active',i===index);i===index?s.setAttribute('aria-current','step'):s.removeAttribute('aria-current');});
+    document.getElementById('count').textContent=`0${index+1} / 05`;
+    back.disabled=index===0;
+    next.hidden=index===4;
+    next.textContent=index===3?'核对并保存':'下一步';
+    if(index===4){renderVisualSummary();}
+    panels[index].querySelector('h2').focus();
+  }
+
+  document.getElementById('add').addEventListener('click',()=>{add();resetSaveState();});
+  back.addEventListener('click',()=>show(current-1));
+  next.addEventListener('click',()=>show(current+1));
+
+  saveBtn.addEventListener('click',async()=>{
+    const md=buildProfileMarkdown();
+    document.getElementById('summary').value=md;
+    if(connected){
+      saveBtn.disabled=true;
+      saveBtn.textContent='正在保存设置…';
+      try{
+        const resp=await fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json','X-Intake-Token':token},body:JSON.stringify({markdown:md})});
+        const data=await resp.json();
+        if(!resp.ok||!data.saved) throw new Error(data.error||'保存失败');
+        saveBtn.disabled=false;
+        saveBtn.textContent='✓ 已保存设置（修改后可再次提交）';
+        saveBanner.className='save-banner';
+        saveBanner.innerHTML=`<strong>✓ 旅行设置已保存到本机档案，后续每次出行自动复用！</strong><br>保存位置：<code>${esc(data.path)}</code><br>现在无需复制粘贴，直接回到对话告诉助手“这次想去哪、玩几天、哪些人一起去”即可。`;
+        saveBanner.hidden=false;
+        return;
+      }catch(err){
+        saveBtn.disabled=false;
+        saveBtn.textContent='重新提交保存';
+        saveBanner.className='save-banner warn';
+        saveBanner.textContent=`自动保存未成功（${err.message}）。你也可以展开上方完整文本手动复制回助手保存。`;
+        saveBanner.hidden=false;
+        return;
+      }
+    }
+    try{
+      await navigator.clipboard.writeText(md);
+      saveBanner.className='save-banner';
+      saveBanner.innerHTML='<strong>已生成设置并复制到剪贴板。</strong><br>当前是离线静态页面打开模式（未通过助手服务启动），直接粘贴回助手对话即可一键落盘保存。';
+    }catch{
+      const box=document.getElementById('summary');
+      document.querySelector('.raw-details').open=true;
+      box.focus();box.select();
+      saveBanner.className='save-banner warn';
+      saveBanner.textContent='当前为离线静态模式且未开放剪贴板权限，已自动展开并选中上方完整文本，请手动复制发给助手保存。';
+    }
+    saveBanner.hidden=false;
+  });
+
+  document.getElementById('clear-form').addEventListener('click',()=>{
+    if(!window.confirm('清空本页所有输入？在未点击「提交保存设置」前不会改动已保存的档案。'))return;
+    form.reset();selectedTier='';syncTiers();members.replaceChildren();document.getElementById('summary').value='';resetSaveState();add();show(0);
+  });
+
+  async function init(){
+    if(location.protocol.startsWith('http')&&token){
+      try{
+        const resp=await fetch('/api/session',{headers:{'X-Intake-Token':token}});
+        if(resp.ok){
+          const data=await resp.json();
+          if(data.connected){
+            connected=true;
+            if(data.existing) applyExisting(data.existing);
+            resetSaveState();
+            return;
+          }
+        }
+      }catch{}
+    }
+    modeNote.textContent='当前为离线静态预览模式：点击下方按钮会自动生成并复制完整设置，粘贴回助手即可保存（通过助手启动可免复制直存本机）。';
+    resetSaveState();
+  }
+
+  add();
+  init();
+})();
+</script></body></html>

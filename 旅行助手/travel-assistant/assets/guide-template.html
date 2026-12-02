@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+  <!-- 组件填充参考 guide-example.html（常规 3–4 天含逐地址大图与分段路线地图建议控制在 8–12 页）：
+       1. 每日停留点采用 .place-detail-row（地址栏 .address-bar + 高德单点定位 .amap-link + 详情图，无实景用 scripts/travel_kit.py landmark-svg 生成专属 SVG 地标卡）。
+       2. 每两个相邻停留点之间必放 .segment-nav-card（起终点双缩略图 .nav-endpoints + scripts/travel_kit.py route-svg 离线分段路线地图 + uri.amap.com/navigation 高德路线导航）。
+       3. 凡涉及飞机时间点（去程/中转/返程）必嵌 .flight-booking-bar（携程直达 + 航司官网链接）。
+       4. 住宿主备选 (.hotel-detail-grid)、美食小吃、伴手礼 (.media-card) 给出具体地址处紧挨地址放详情图与高德单点定位链接。 -->
+  <div class="screen-toolbar">
+    <div class="toolbar-brand">
+      <span>TRAVEL ASSISTANT · 同源图文手账</span>
+      <span class="muted">离线可用 · 打印或导出时请勾选“背景图形”</span>
+    </div>
+    <button type="button" class="print-btn" onclick="window.print()">存为 A4 PDF</button>
+  </div>
+
+  <!-- 第 1 页：封面与核心约束总览 -->
+  <section class="cover">
+    <div class="section-label"><span>旅行助手 · 家庭旅行手册</span><span>{{STATUS}}</span></div>
+    <div class="eyebrow">{{EYEBROW_META}}</div>
+    <h1>{{TITLE}}</h1>
+    <p class="subtitle">{{SUBTITLE}}</p>
+    {{HERO_IMAGE_OR_ROUTE}}
+    {{TRIP_FACTS}}
+    {{PARTY_FIT_CARDS}}
+    {{DAY_STRIP}}
+    <div class="callout">{{IMPORTANT_CONSTRAINTS}}</div>
+  </section>
+
+  <!-- 每日行程手账（停留点详情图＋单点定位，相邻两点间插 .segment-nav-card 分段路线地图，涉飞节点嵌 .flight-booking-bar） -->
+  <section class="chapter">
+    <div class="section-label"><span>每日手账 · 人文自然与动线</span><span>{{STATUS}}</span></div>
+    <h2>每天怎么逛，怎么吃</h2>
+    {{DAILY_ITINERARY}}
+  </section>
+
+  <!-- 第 5 页：住宿主备选与交通安排 -->
+  <section class="chapter">
+    <div class="section-label"><span>住宿与交通</span><span>{{STATUS}}</span></div>
+    <div class="section-kicker">STAY &amp; TRANSIT</div>
+    <h2>住得合适，走得从容</h2>
+    {{HOTEL_COMPARISON}}
+    {{TRANSPORT}}
+  </section>
+
+  <!-- 第 6 页：吃喝点单与伴手礼寄送 -->
+  <section class="chapter">
+    <div class="section-label"><span>美食与伴手礼</span><span>{{STATUS}}</span></div>
+    <div class="section-kicker">TASTE &amp; BRING HOME</div>
+    <h2>吃哪家点什么，买什么怎么寄</h2>
+    {{FOOD_AND_SNACKS}}
+    {{SOUVENIRS_AND_DELIVERY}}
+  </section>
+
+  <!-- 第 7 页：分人门票预算与穿衣打包 -->
+  <section class="chapter">
+    <div class="section-label"><span>门票预算与天气打包</span><span>{{STATUS}}</span></div>
+    <div class="section-kicker">BUDGET &amp; PACKING</div>
+    <h2>把花费算清，把行李装轻</h2>
+    {{TICKET_AND_BUDGET}}
+    <div class="chapter-flow">
+      {{WEATHER_AND_PACKING}}
+    </div>
+  </section>
+
+  <!-- 第 8 页：出发核对、待你核实清单与信息出处 -->
+  <section class="chapter">
+    <div class="section-label"><span>出发核对与信息来源</span><span>{{STATUS}}</span></div>
+    <div class="section-kicker">CHECKLIST &amp; SOURCES</div>
+    <h2>准备好，再出发</h2>
+    {{CHECKLIST_AND_RESERVATIONS}}
+    {{VERIFY_PENDING_CARD}}
+    {{SOURCES_AND_CREDITS}}
+  </section>
+</body>
+</html>

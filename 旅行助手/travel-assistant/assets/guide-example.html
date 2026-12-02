@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>慢游杭州 · 图文版式示例</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+  <div class="screen-toolbar">
+    <div class="toolbar-brand">
+      <span>TRAVEL ASSISTANT · 版式样本预览</span>
+      <span class="muted">虚构安排演示 · 打印或导出请勾选“背景图形”</span>
+    </div>
+    <button type="button" class="print-btn" onclick="window.print()">存为 A4 PDF</button>
+  </div>
+
+  <!-- 第 1 页：封面 + 四联指标 + 固定位分房床宽与门票卡 + 每日速览 -->
+  <section class="cover">
+    <div class="section-label"><span>旅行助手 · 图文版式示例</span><span>虚构安排 · 非正式攻略</span></div>
+    <div class="eyebrow">A LITTLE SLOWER, A LITTLE CLOSER · 样板布局</div>
+    <h1>把脚步放慢，把杭州看清楚。</h1>
+    <p class="subtitle">看湖、吃饭、喝茶，逐地址带图与高德一键导航，飞行节点直达买票。</p>
+
+    <figure class="visual-cover">
+      <img src="sample-images/west-lake.jpg" alt="西湖湖面、远山与传统亭阁">
+      <figcaption>西湖湖面与亭阁｜2024 年照片，来源 [图 1]。仅作版式视觉参考，不代表实时天气或开放状态。</figcaption>
+    </figure>
+
+    <div class="trip-facts">
+      <div class="fact"><b>2 天 1 晚</b><span>虚构行程示意</span></div>
+      <div class="fact"><b>慢节奏</b><span>留出午休与弹性</span></div>
+      <div class="fact"><b>湖畔人文</b><span>自然与步行兼顾</span></div>
+      <div class="fact"><b>分段直达</b><span>图卡＋高德导航</span></div>
+    </div>
+
+    <!-- 固定对比槽位：换人重排时与正式稿同位对齐 -->
+    <div class="party-fit-grid">
+      <article class="fit-card">
+        <div class="fit-head">
+          <h3>分房与床宽匹配（示例）</h3>
+          <span class="badge">演示约束</span>
+        </div>
+        <div class="room-box">
+          <div class="room-title"><span>1 号房 · 家庭同住示意</span><span class="badge">按身高/床宽核验</span></div>
+          <div class="bed-row">
+            <div class="bed-pill"><strong>1.5m</strong><span>床 A · 1大1小</span></div>
+            <div class="bed-pill"><strong>1.5m</strong><span>床 B · 1成人</span></div>
+          </div>
+        </div>
+        <div class="room-box">
+          <div class="room-title"><span>2 号房 · 长辈独立安静房</span><span class="badge pending">待核床宽</span></div>
+          <div class="bed-row">
+            <div class="bed-pill pending"><strong>1.8m?</strong><span>正式稿按官方房型实填</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="fit-card">
+        <div class="fit-head">
+          <h3>成员票价档位（示例）</h3>
+          <span class="badge">逐人拆算</span>
+        </div>
+        <div class="ticket-list">
+          <div class="ticket-row">
+            <div><span class="ticket-who">成人（示例）</span><span class="ticket-meta">常规票档</span></div>
+            <span class="tier-tag">全票</span>
+          </div>
+          <div class="ticket-row">
+            <div><span class="ticket-who">儿童（示例）</span><span class="ticket-meta">按身高/年龄实查</span></div>
+            <span class="tier-tag child">身高半票或免票</span>
+          </div>
+          <div class="ticket-row">
+            <div><span class="ticket-who">长辈（示例）</span><span class="ticket-meta">满 60 / 70 岁档</span></div>
+            <span class="tier-tag senior">优待票 · 核官方</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="day-strip">
+      <div class="day-chip">
+        <div class="day-tag">DAY 01 · 飞抵＋湖畔</div>
+        <strong>萧山落地 → 断桥散步 → 湖滨食茶</strong>
+        <p>含航班购票入口＋两段高德导航图</p>
+      </div>
+      <div class="day-chip">
+        <div class="day-tag">DAY 02 · 茶村＋返程</div>
+        <strong>梅家坞采风 → 从容去机场</strong>
+        <p>不绕路买茶，按起飞时间倒推还车</p>
+        <span class="deadline-pill">15:30 必出发去机场（示例）</span>
+      </div>
+    </div>
+
+    <p class="sample-note">本页仅展示结构与视觉组件层级；不含真实家庭信息、实时房价、真实门店地址或已订状态。</p>
+  </section>
+
+  <!-- 第 2 页：DAY 01 飞行直达 + 逐地址详情图 + 分段双缩略图导航卡 1 -->
+  <section class="chapter">
+    <div class="section-label"><span>每日手账 · 飞行购票与分段导航示范</span><span>虚构安排 · 非正式攻略</span></div>
+    <div class="day-banner">
+      <div class="day-number">DAY 01</div>
+      <div>
+        <h3>飞抵杭州，从平缓湖岸入口开始</h3>
+        <p>示范组件：航班时间点买票入口 ＋ 地址详情大图 ＋ 相邻地点分段高德导航</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <!-- 站点 1：去程飞抵机场（含飞机购票直达 + 地址单点定位 + SVG地标兜底卡） -->
+      <div class="event">
+        <time>08:30–10:50<br><span class="tag-inline">去程航班</span></time>
+        <div class="place-detail-row">
+          <div>
+            <div class="event-head"><strong>北京 → 杭州萧山机场 T4 落地</strong><span class="tag-inline tag-est">示范航线</span></div>
+            <p>正式稿写清出发航站楼、建议提前到达时间与托运/接驳提醒；点击下方直接跳转购票页比价出票。</p>
+            <div class="flight-booking-bar">
+              <div class="flight-meta"><strong>航线 BJS → HGH</strong> · 11-15 已定日期直达（2 成人 1 儿童）</div>
+              <div class="flight-btns">
+                <a class="flight-btn ctrip" href="https://flights.ctrip.com/online/list/oneway-bjs-hgh?depdate=2026-11-15&amp;cabin=y_s_c_f&amp;adult=2&amp;child=1&amp;infant=0">携程查票 · 11-15 直达 ↗</a>
+                <a class="flight-btn airline" href="https://www.csair.com/">南航官网购票 ↗</a>
+                <a class="flight-btn airline" href="https://www.loongair.cn/">长龙官网购票 ↗</a>
+              </div>
+            </div>
+            <div class="address-bar">
+              <span class="address-text">📍 杭州市萧山区空港大道 · 萧山机场 T4 交通中心</span>
+              <a class="amap-link" href="https://uri.amap.com/marker?position=120.434500,30.236900&amp;name=%E6%9D%AD%E5%B7%9E%E8%90%A7%E5%B1%B1%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BAT4&amp;coordinate=gaode&amp;callnative=1&amp;src=travel-assistant">高德定位 ↗</a>
+            </div>
+          </div>
+          <figure class="place-thumb-lg">
+            <img src="sample-images/landmark-xiaoshan-airport.svg" alt="杭州萧山国际机场 T4 专属地标卡">
+            <figcaption>专属 SVG 地标卡（缺实景时自动生成）</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- 相邻分段导航卡 1：萧山机场 T4 → 西湖断桥入口 -->
+    <div class="segment-nav-card">
+      <div class="nav-endpoints">
+        <div class="nav-ep">
+          <img src="sample-images/landmark-xiaoshan-airport.svg" alt="起点萧山机场T4缩略图">
+          <div class="nav-ep-meta"><strong>萧山机场 T4</strong><span>空港大道交通中心</span></div>
+        </div>
+        <span class="nav-mode-pill">公交/地铁 →</span>
+        <div class="nav-ep">
+          <img src="sample-images/west-lake.jpg" alt="终点西湖断桥入口缩略图">
+          <div class="nav-ep-meta"><strong>西湖断桥入口</strong><span>北山街景区北缘</span></div>
+        </div>
+        <a class="amap-nav-btn" href="https://uri.amap.com/navigation?from=120.434500,30.236900,%E6%9D%AD%E5%B7%9E%E8%90%A7%E5%B1%B1%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BAT4&amp;to=120.151400,30.258700,%E8%A5%BF%E6%B9%96%E6%96%AD%E6%A1%A5%E5%85%A5%E5%8F%A3&amp;mode=bus&amp;policy=0&amp;coordinate=gaode&amp;callnative=1&amp;src=travel-assistant">高德路线导航 ↗</a>
+      </div>
+      <div class="segment-map-svg">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 134" role="img" aria-label="萧山机场T4 到 西湖断桥入口 分段路线">
+  <defs>
+    <pattern id="seggrid-60b39b" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M 34 0 L 0 0 0 34" fill="none" stroke="#dbe7e0" stroke-width="1"/>
+    </pattern>
+    <marker id="segarrow-60b39b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#166451"/>
+    </marker>
+  </defs>
+  <rect width="680" height="134" rx="10" fill="#eef5f1"/>
+  <rect width="680" height="134" rx="10" fill="url(#seggrid-60b39b)"/>
+  <!-- 指北针与方位胶囊 -->
+  <g transform="translate(512, 8)">
+    <rect width="156" height="25" rx="12.5" fill="#ffffff" stroke="#c7dad1"/>
+    <text x="78" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="#166451">N↑ · 方位：向正西</text>
+  </g>
+  <!-- 路径曲线 -->
+  <path d="M 96 52 Q 340 24 574 52" fill="none" stroke="#166451" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#segarrow-60b39b)"/>
+  <!-- 中段交通/距离/耗时胶囊 -->
+  <rect x="170" y="23" width="340" height="28" rx="14" fill="#ffffff" stroke="#9fc4b5" stroke-width="1.4"/>
+  <text x="340" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f4639">公交/地铁 · 约 29 km · 约 55 分钟</text>
+  <!-- 起点标注 -->
+  <circle cx="88" cy="52" r="13" fill="#166451"/>
+  <text x="88" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">起</text>
+  <text x="88" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#1e312b">萧山机场T4</text>
+  <!-- 终点标注 -->
+  <circle cx="592" cy="52" r="13" fill="#b46918"/>
+  <text x="592" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">终</text>
+  <text x="592" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#1e312b">西湖断桥入口</text>
+  <!-- 道路与上下车提示 -->
+  <rect x="16" y="96" width="648" height="28" rx="6" fill="#ffffff" fill-opacity="0.88" stroke="#d6e1da"/>
+  <text x="28" y="115" font-size="12.5" font-weight="600" fill="#4f6359">路线提示：19号线转1号线到龙翔桥C口出</text>
+</svg>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <!-- 站点 2：西湖断桥（实景照片 + 高德单点定位） -->
+      <div class="event">
+        <time>11:45–13:00<br><span class="tag-inline">自然与人文</span></time>
+        <div class="place-detail-row">
+          <div>
+            <div class="event-head"><strong>西湖断桥—白堤平缓散步</strong><span class="tag-inline tag-pending">预约：免约待核</span></div>
+            <p>正式稿写清从哪处平缓入口切入、看哪几段湖岸风光与亭阁细节，以及带娃或老人可在哪里提前折返。</p>
+            <div class="address-bar">
+              <span class="address-text">📍 杭州市西湖区北山街 · 断桥残雪景区北缘入口</span>
+              <a class="amap-link" href="https://uri.amap.com/marker?position=120.151400,30.258700&amp;name=%E8%A5%BF%E6%B9%96%E6%96%AD%E6%A1%A5%E6%99%AF%E5%8C%BA%E5%85%A5%E5%8F%A3&amp;coordinate=gaode&amp;callnative=1&amp;src=travel-assistant">高德定位 ↗</a>
+            </div>
+            <div class="fallback-bar"><strong>下雨/走累替代：</strong>改逛同片区室内茶室或提前入座午餐，不硬凑步数。</div>
+          </div>
+          <figure class="place-thumb-lg">
+            <img src="sample-images/west-lake.jpg" alt="西湖湖面与亭阁实景">
+            <figcaption>实景照片｜来源 [图 1]</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- 相邻分段导航卡 2：西湖断桥入口 → 湖滨片区午餐点 -->
+    <div class="segment-nav-card">
+      <div class="nav-endpoints">
+        <div class="nav-ep">
+          <img src="sample-images/west-lake.jpg" alt="起点西湖断桥入口缩略图">
+          <div class="nav-ep-meta"><strong>西湖断桥入口</strong><span>北山街景区北缘</span></div>
+        </div>
+        <span class="nav-mode-pill">步行 →</span>
+        <div class="nav-ep">
+          <img src="sample-images/dumplings.jpg" alt="终点湖滨午餐点缩略图">
+          <div class="nav-ep-meta"><strong>湖滨片区午餐点</strong><span>湖滨路美食圈(示例)</span></div>
+        </div>
+        <a class="amap-nav-btn" href="https://uri.amap.com/navigation?from=120.151400,30.258700,%E8%A5%BF%E6%B9%96%E6%96%AD%E6%A1%A5%E5%85%A5%E5%8F%A3&amp;to=120.162700,30.253500,%E6%B9%96%E6%BB%A8%E7%89%87%E5%8C%BA%E5%8D%88%E9%A4%90%E7%82%B9&amp;mode=walk&amp;policy=0&amp;coordinate=gaode&amp;callnative=1&amp;src=travel-assistant">高德路线导航 ↗</a>
+      </div>
+      <div class="segment-map-svg">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 134" role="img" aria-label="西湖断桥入口 到 湖滨片区午餐 分段路线">
+  <defs>
+    <pattern id="seggrid-a053c3" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M 34 0 L 0 0 0 34" fill="none" stroke="#dbe7e0" stroke-width="1"/>
+    </pattern>
+    <marker id="segarrow-a053c3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#166451"/>
+    </marker>
+  </defs>
+  <rect width="680" height="134" rx="10" fill="#eef5f1"/>
+  <rect width="680" height="134" rx="10" fill="url(#seggrid-a053c3)"/>
+  <!-- 指北针与方位胶囊 -->
+  <g transform="translate(512, 8)">
+    <rect width="156" height="25" rx="12.5" fill="#ffffff" stroke="#c7dad1"/>
+    <text x="78" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="#166451">N↑ · 方位：向东南</text>
+  </g>
+  <!-- 路径曲线 -->
+  <path d="M 96 52 Q 340 24 574 52" fill="none" stroke="#166451" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#segarrow-a053c3)"/>
+  <!-- 中段交通/距离/耗时胶囊 -->
+  <rect x="170" y="23" width="340" height="28" rx="14" fill="#ffffff" stroke="#9fc4b5" stroke-width="1.4"/>
+  <text x="340" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f4639">步行 · 约 1.4 km · 约 18 分钟</text>
+  <!-- 起点标注 -->
+  <circle cx="88" cy="52" r="13" fill="#166451"/>
+  <text x="88" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">起</text>
+  <text x="88" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#1e312b">西湖断桥入口</text>
+  <!-- 终点标注 -->
+  <circle cx="592" cy="52" r="13" fill="#b46918"/>
+  <text x="592" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">终</text>
+  <text x="592" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#1e312b">湖滨片区午餐</text>
+  <!-- 道路与上下车提示 -->
+  <rect x="16" y="96" width="648" height="28" rx="6" fill="#ffffff" fill-opacity="0.88" stroke="#d6e1da"/>
+  <text x="28" y="115" font-size="12.5" font-weight="600" fill="#4f6359">路线提示：沿北山街转湖滨步道平缓走，无台阶</text>
+</svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第 3 页：住宿逐地址配图＋高德定位 + 美食点单卡 + 返程未定日期直达演示 -->
+  <section class="chapter">
+    <div class="section-label"><span>住得合适 · 吃得明白 · 返程预填</span><span>虚构安排 · 非正式攻略</span></div>
+    <div class="section-kicker">STAY &amp; TASTE</div>
+    <h2>住宿配图定位，点单卡片直看。</h2>
+
+    <article class="hotel-primary">
+      <div class="hotel-detail-grid">
+        <div>
+          <span class="badge">主选 · 虚构候选 A</span>
+          <h3>湖滨片区示范住宿点</h3>
+          <p class="small">正式稿写明<strong>具体门店＋准确房型</strong>；找不到官方免授权酒店门头照时，自动生成专属 SVG 地标卡，不拿无关网图凑数。</p>
+          <div class="address-bar">
+            <span class="address-text">📍 杭州市上城区湖滨路片区（虚构候选点位）</span>
+            <a class="amap-link" href="https://uri.amap.com/marker?position=120.164200,30.256400&amp;name=%E6%B9%96%E6%BB%A8%E7%89%87%E5%8C%BA%E7%A4%BA%E8%8C%83%E4%BD%8F%E5%AE%BF%E7%82%B9&amp;coordinate=gaode&amp;callnative=1&amp;src=travel-assistant">高德定位 ↗</a>
+          </div>
+          <div class="bed-row" style="margin: 8px 0;">
+            <div class="bed-pill"><strong>1.5m</strong><span>床 1 · 核验尺寸</span></div>
+            <div class="bed-pill"><strong>1.5m</strong><span>床 2 · 核验人数</span></div>
+            <div class="bed-pill"><strong>可停</strong><span>停车与电梯状态</span></div>
+          </div>
+        </div>
+        <figure class="place-thumb-lg">
+          <img src="sample-images/landmark-hubin-hotel.svg" alt="湖滨片区示范住宿点专属 SVG 地标卡">
+          <figcaption>住宿专属 SVG 地标卡（兜底示例）</figcaption>
+        </figure>
+      </div>
+      <div class="hotel-specs">
+        <span>位置：步行可达餐饮片区</span>
+        <span>早餐：注明份数与儿童价</span>
+        <span>价格：标明日期与退改口径</span>
+      </div>
+    </article>
+
+    <div class="grid">
+      <article class="card">
+        <span class="badge">备选 1 · 虚构候选 B</span>
+        <h3>更近当天核心景区</h3>
+        <p class="small">正式稿同样紧挨门店地址附高德定位与实景/SVG 卡片，并写明切换取舍。</p>
+      </article>
+      <article class="card">
+        <span class="badge">备选 2 · 虚构候选 C</span>
+        <h3>更适配预算变动</h3>
+        <p class="small">只有满足硬床宽与入住人数的门店才入备选；未查明床宽单列待核。</p>
+      </article>
+    </div>
+
+    <article class="media-card">
+      <img src="sample-images/dumplings.jpg" alt="蒸点示意照片，不对应杭州或推荐门店">
+      <div class="card-body">
+        <span class="badge">菜品示意 · 非门店实拍</span>
+        <h3>热腾腾的本地蒸点（午餐卡）</h3>
+        <p><strong>怎么点：</strong>按人数先点招牌 2–3 笼分食，孩子配清淡汤面；候位过久转同片区备选老店。</p>
+        <div class="address-bar">
+          <span class="address-text">📍 杭州市上城区湖滨路美食圈（演示定位）</span>
+          <a class="amap-link" href="https://uri.amap.com/marker?position=120.162700,30.253500&amp;name=%E6%B9%96%E6%BB%A8%E7%89%87%E5%8C%BA%E7%A4%BA%E8%8C%83%E8%92%B8%E7%82%B9%E5%BA%97&amp;coordinate=gaode&amp;callnative=1&amp;src=travel-assistant">高德定位 ↗</a>
+        </div>
+        <p class="image-credit">照片来源 [图 2]；仅作版式菜品示意。</p>
+      </div>
+    </article>
+
+    <div class="timeline">
+      <div class="event">
+        <time>DAY 02 15:30<br><span class="tag-inline tag-hard">硬截止示例</span></time>
+        <div>
+          <div class="event-head"><strong>前往机场返程（演示日期未定时预填直达链接）</strong></div>
+          <p>即使出发或返程日期尚未敲定，系统仍预先生成“杭州 → 北京”直达航线链接，按钮随时可点。</p>
+          <div class="flight-booking-bar">
+            <div class="flight-meta"><strong>返程航线 HGH → BJS</strong> · 预填航线与乘机人数（日期未定态示例）</div>
+            <div class="flight-btns">
+              <a class="flight-btn ctrip" href="https://flights.ctrip.com/online/list/oneway-hgh-bjs?cabin=y_s_c_f&amp;adult=2&amp;child=1&amp;infant=0">携程直达 · 预填航线 ↗</a>
+              <a class="flight-btn airline" href="https://www.airchina.com.cn/">国航官网购票 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第 4 页：伴手礼配图定位 + 穿衣三格 + 暖琥珀《待你核实清单》 + 出处 -->
+  <section class="chapter">
+    <div class="section-label"><span>伴手礼 · 穿衣 · 待核实清单</span><span>虚构安排 · 非正式攻略</span></div>
+    <div class="section-kicker">BRING HOME &amp; VERIFY</div>
+    <h2>伴手礼定位、穿衣建议与待核清单。</h2>
+
+    <article class="media-card">
+      <img src="sample-images/landmark-meijiawu-tea.svg" alt="梅家坞茶村直购示范点专属 SVG 地标卡">
+      <div class="card-body">
+        <span class="badge">伴手礼卡 · SVG 地标兜底示范</span>
+        <h3>梅家坞茶村直购示范点</h3>
+        <p><strong>买什么 / 怎么寄：</strong>列清茶品规格与预算；区分常温干货与冷链食品，门店未确认代寄时改用官方线上渠道。</p>
+        <div class="address-bar">
+          <span class="address-text">📍 杭州市西湖区梅灵南路梅家坞村</span>
+          <a class="amap-link" href="https://uri.amap.com/marker?position=120.092800,30.194200&amp;name=%E6%A2%85%E5%AE%B6%E5%9D%9E%E8%8C%B6%E6%9D%91%E7%A4%BA%E8%8C%83%E7%82%B9&amp;coordinate=gaode&amp;callnative=1&amp;src=travel-assistant">高德定位 ↗</a>
+        </div>
+        <p class="image-credit">专属 SVG 地标卡示范；另有实景茶叶示意照片 [图 3] 存于样本库。</p>
+      </div>
+    </article>
+
+    <div class="weather-grid">
+      <article class="card">
+        <div class="weather-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <span>白天穿着</span>
+        </div>
+        <h3>按预报温区搭</h3>
+        <p class="small">底层透气衣＋好走防滑鞋，正式稿代入实际日期预报。</p>
+      </article>
+      <article class="card">
+        <div class="weather-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          <span>早晚防风</span>
+        </div>
+        <h3>按温差补外搭</h3>
+        <p class="small">海边或山区按风力配薄风衣，方便随时穿脱。</p>
+      </article>
+      <article class="card">
+        <div class="weather-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20h12a2 2 0 0 0 2-2V8l-6-4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z"/><path d="M9 12h6M9 16h4"/></svg>
+          <span>随身小包</span>
+        </div>
+        <h3>当天必带精简</h3>
+        <p class="small">雨具、防晒、水杯、证件与儿童备用衣物一次列清。</p>
+      </article>
+    </div>
+
+    <div class="verify-card">
+      <h3>待你核实清单 <span class="badge pending">不瞎编原则</span></h3>
+      <div class="verify-item">
+        <span class="verify-num">1</span>
+        <div><strong>酒店实际房型床宽与儿童加床费：</strong>公开页面未写明精确厘米数时，不自动算合格；下单前电询门店前厅确认。</div>
+      </div>
+      <div class="verify-item">
+        <span class="verify-num">2</span>
+        <div><strong>景区预约放票与老人/儿童现场优惠：</strong>游记未提预约不等同免约；按出发前 7 天官方小程序规则二次核对。</div>
+      </div>
+      <div class="verify-item">
+        <span class="verify-num">3</span>
+        <div><strong>当期实时房价、航班时刻与天气：</strong>直达购票与导航按钮均为实时入口，出发前 48 小时最终确认并同步预算。</div>
+      </div>
+    </div>
+
+    <div class="rule"></div>
+    <h3>照片与 SVG 卡片来源说明</h3>
+    <p class="image-credit">
+      [图 1] <a href="https://www.pexels.com/photo/serene-west-lake-with-traditional-pavilion-31233934/">西湖与亭阁</a>，Richard L / Pexels，2024-11-13；
+      [图 2] <a href="https://www.pexels.com/photo/traditional-steamed-chinese-dumplings-in-bamboo-basket-32034410/">蒸点示意</a>，Zheng Jiayi / Pexels，2025-05-01；
+      [图 3] <a href="https://www.pexels.com/photo/close-up-a-green-tea-in-a-teapot-12338989/">茶叶冲泡示意</a>（存样本库），Cihan Yüce / Pexels，2022-06-01。<br>
+      实景照片采用 Pexels License；<code>landmark-*.svg</code> 与内联分段路线图由 <code>scripts/travel_kit.py</code> 离线生成（详见 <code>sample-images/SOURCES.md</code>）。
+    </p>
+  </section>
+</body>
+</html>

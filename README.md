@@ -164,3 +164,11 @@ api-image/
 - 仅识别 PNG、JPEG 和 WebP。
 - 本项目不会验证中继模型的真实供应商或底层实现。
 - 仓库目前未附带开源许可证；默认版权仍归作者所有。
+
+## 旅行助手 Skill
+
+先登记家庭与旅行偏好，再生成行程、同源 HTML 和图文 PDF。
+
+- [使用说明与技能源码](旅行助手/README.md)
+- [下载旅行助手 ZIP](旅行助手/travel-assistant.zip?raw=1)
+- [预览图文 PDF 样本](旅行助手/travel-assistant/assets/guide-example.pdf)
