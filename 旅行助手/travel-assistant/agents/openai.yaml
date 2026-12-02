@@ -1,4 +1,0 @@
-interface:
-  display_name: "旅行助手"
-  short_description: "先登记家庭资料与旅行偏好，再生成适合自己的行程和图文攻略"
-  default_prompt: "请使用 $travel-assistant，先帮我建立旅行档案。"
